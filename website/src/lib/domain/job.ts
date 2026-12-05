@@ -33,3 +33,16 @@ export type RepairRequestCategory = (typeof REPAIR_REQUEST_CATEGORIES)[number]
 
 export const USER_ROLES = ['super_admin', 'garage_owner', 'staff'] as const
 export type UserRole = (typeof USER_ROLES)[number]
+
+export const REPAIR_REQUEST_CATEGORY_LABELS: Record<RepairRequestCategory, string> = {
+  denting_painting: 'Minor denting & painting',
+  mechanical: 'Mechanical repair',
+  electrical: 'Electrical repair',
+  tyre: 'Tyre change/replacement',
+}
+
+export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
+  sedan: 'Sedan',
+  suv: 'SUV',
+  muv: 'MUV',
+}

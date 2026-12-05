@@ -11,6 +11,9 @@ const page =
   (load: () => Promise<{ default: React.ComponentType }>): LazyRouteFunction<RouteObject> =>
   async () => ({ Component: (await load()).default })
 
+const g = paths.garage
+const a = paths.admin
+
 export const router = createBrowserRouter([
   { path: paths.login, lazy: page(() => import('@/features/auth/pages/login-page')) },
   { path: paths.home, element: <HomeRedirect /> },
@@ -21,8 +24,16 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           {
-            path: paths.admin.garages,
+            path: a.garages,
             lazy: page(() => import('@/features/super-admin/pages/garages-page')),
+          },
+          {
+            path: a.garageNew,
+            lazy: page(() => import('@/features/super-admin/pages/garage-new-page')),
+          },
+          {
+            path: a.garageDetail,
+            lazy: page(() => import('@/features/super-admin/pages/garage-detail-page')),
           },
         ],
       },
@@ -43,34 +54,43 @@ export const router = createBrowserRouter([
       {
         element: <GarageLayout />,
         children: [
+          { path: g.jobs, lazy: page(() => import('@/features/jobs/pages/job-board-page')) },
+          { path: g.jobDetail, lazy: page(() => import('@/features/jobs/pages/job-detail-page')) },
           {
-            path: paths.garage.jobs,
-            lazy: page(() => import('@/features/jobs/pages/job-board-page')),
-          },
-          {
-            path: paths.garage.customers,
+            path: g.customers,
             lazy: page(() => import('@/features/customers/pages/customers-page')),
           },
           {
-            path: paths.garage.estimates,
+            path: g.customerDetail,
+            lazy: page(() => import('@/features/customers/pages/customer-detail-page')),
+          },
+          {
+            path: g.estimates,
             lazy: page(() => import('@/features/estimates/pages/estimates-page')),
           },
           {
-            path: paths.garage.invoices,
-            lazy: page(() => import('@/features/invoices/pages/invoices-page')),
+            path: g.estimateNew,
+            lazy: page(() => import('@/features/estimates/pages/estimate-new-page')),
           },
           {
-            path: paths.garage.repairRequests,
+            path: g.estimateDetail,
+            lazy: page(() => import('@/features/estimates/pages/estimate-detail-page')),
+          },
+          { path: g.invoices, lazy: page(() => import('@/features/invoices/pages/invoices-page')) },
+          {
+            path: g.invoiceDetail,
+            lazy: page(() => import('@/features/invoices/pages/invoice-detail-page')),
+          },
+          {
+            path: g.repairRequests,
             lazy: page(() => import('@/features/repair-requests/pages/repair-requests-page')),
           },
           {
-            path: paths.garage.services,
-            lazy: page(() => import('@/features/services/pages/services-page')),
+            path: g.repairRequestDetail,
+            lazy: page(() => import('@/features/repair-requests/pages/repair-request-detail-page')),
           },
-          {
-            path: paths.garage.settings,
-            lazy: page(() => import('@/features/settings/pages/settings-page')),
-          },
+          { path: g.services, lazy: page(() => import('@/features/services/pages/services-page')) },
+          { path: g.settings, lazy: page(() => import('@/features/settings/pages/settings-page')) },
         ],
       },
     ],

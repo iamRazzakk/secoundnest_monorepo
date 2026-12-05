@@ -73,7 +73,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 
   --background: oklch(0.985 0.002 260);
   --foreground: oklch(0.18 0.01 260);
@@ -171,5 +171,21 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Receipts and invoices print on white paper, whatever the screen theme. */
+@media print {
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: #000;
+    --card: #fff;
+    --card-foreground: #000;
+    --muted-foreground: #444;
+    --border: #ccc;
+  }
+  @page {
+    margin: 14mm;
   }
 }

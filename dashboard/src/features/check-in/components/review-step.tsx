@@ -34,7 +34,7 @@ export function ReviewStep({ onDone }: { onDone: (draft: CheckInDraft) => void }
       />
 
       {!online && (
-        <div className="border-warning/30 bg-warning/10 mb-4 flex gap-3 rounded-xl border p-3 text-sm">
+        <div className="border-warning/30 bg-warning/10 mb-4 flex gap-3 rounded-lg border p-3 text-sm">
           <CloudOff className="text-warning mt-0.5 size-4 shrink-0" />
           <p>
             You're offline. The check-in will be saved on this phone and sent automatically when
@@ -43,7 +43,7 @@ export function ReviewStep({ onDone }: { onDone: (draft: CheckInDraft) => void }
         </div>
       )}
 
-      <div className="bg-card divide-y rounded-xl border">
+      <div className="bg-card divide-y rounded-lg border">
         <Section title="Customer" onEdit={() => goTo('customer')}>
           <p className="font-medium">{customer.name}</p>
           <p className="text-muted-foreground tabular text-sm">+91 {customer.phone}</p>

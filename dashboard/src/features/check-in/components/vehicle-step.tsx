@@ -8,8 +8,8 @@ import { VehicleTypeIcon } from '@/components/shared/vehicle-type-icon'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
+import { FieldError } from '@/components/shared/field-error'
 import { useCheckInStore } from '../store'
-import { FieldError } from './field-error'
 import { StepHeading } from './step-heading'
 
 /** Step 2: registration number and body type. */
@@ -38,7 +38,7 @@ export function VehicleStep() {
         <div className="space-y-2">
           <Label htmlFor="regNumber">Registration number</Label>
           {/* Styled as a number plate so staff can compare it with the car at a glance. */}
-          <div className="focus-within:ring-ring/40 flex overflow-hidden rounded-xl border-2 border-zinc-900 bg-white shadow-xs focus-within:ring-4 dark:border-zinc-300">
+          <div className="focus-within:ring-ring/40 flex overflow-hidden rounded-lg border-2 border-zinc-900 bg-white shadow-xs focus-within:ring-4 dark:border-zinc-300">
             <span className="flex w-10 items-center justify-center bg-blue-700 text-[0.625rem] font-semibold text-white">
               IND
             </span>
@@ -82,7 +82,7 @@ export function VehicleStep() {
                       aria-checked={selected}
                       onClick={() => field.onChange(type)}
                       className={cn(
-                        'bg-card flex h-24 flex-col items-center justify-center gap-2 rounded-xl border text-sm font-medium transition-all',
+                        'bg-card flex h-24 flex-col items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-all',
                         'hover:border-foreground/20 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
                         selected && 'border-primary bg-primary/5 text-primary ring-primary ring-1',
                       )}

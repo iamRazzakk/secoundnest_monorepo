@@ -32,7 +32,7 @@ const columns = [
  */
 export function ProductPreview() {
   return (
-    <div className="dark text-foreground relative flex h-full flex-col overflow-hidden rounded-3xl bg-zinc-950">
+    <div className="dark text-foreground relative flex h-full flex-col overflow-hidden rounded-lg bg-zinc-950">
       {/* Atmosphere */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_75%_15%,oklch(0.6_0.17_45/0.35),transparent_70%),radial-gradient(45%_40%_at_10%_85%,oklch(0.5_0.13_250/0.3),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] [mask-image:radial-gradient(70%_60%_at_50%_40%,black,transparent)] bg-[size:40px_40px]" />
@@ -41,7 +41,7 @@ export function ProductPreview() {
       <div className="relative flex flex-1 items-center justify-center px-10 pt-14" aria-hidden>
         <div className="relative w-full max-w-[560px]">
           {/* Job board window */}
-          <div className="bg-card/80 rounded-2xl border border-white/10 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl">
+          <div className="bg-card/80 rounded-lg border border-white/10 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl">
             <div className="mb-4 flex items-center gap-1.5">
               <span className="size-2.5 rounded-full bg-white/15" />
               <span className="size-2.5 rounded-full bg-white/15" />
@@ -58,7 +58,7 @@ export function ProductPreview() {
                       {col.jobs.length}
                     </span>
                   </div>
-                  <div className="space-y-2 rounded-xl bg-white/[0.03] p-1.5">
+                  <div className="space-y-2 rounded-lg bg-white/[0.03] p-1.5">
                     {col.jobs.map((job) => (
                       <div key={job.reg} className="bg-card rounded-lg border border-white/5 p-2">
                         <RegPlate value={job.reg} className="origin-left scale-[0.82]" />
@@ -75,7 +75,7 @@ export function ProductPreview() {
           </div>
 
           {/* Check-in card */}
-          <div className="bg-popover/95 absolute -bottom-24 -left-8 w-60 rounded-2xl border border-white/10 p-3.5 shadow-2xl shadow-black/60 backdrop-blur-xl">
+          <div className="bg-popover/95 absolute -bottom-24 -left-8 w-60 rounded-lg border border-white/10 p-3.5 shadow-2xl shadow-black/60 backdrop-blur-xl">
             <div className="flex items-center gap-2">
               <span className="bg-success grid size-6 place-items-center rounded-full text-zinc-950">
                 <Check className="size-3.5" strokeWidth={3} />
@@ -98,7 +98,7 @@ export function ProductPreview() {
           </div>
 
           {/* WhatsApp update */}
-          <div className="bg-popover/95 absolute -top-6 -right-6 flex w-56 items-start gap-2.5 rounded-2xl border border-white/10 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
+          <div className="bg-popover/95 absolute -top-6 -right-6 flex w-56 items-start gap-2.5 rounded-lg border border-white/10 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
             <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
               <MessageCircle className="size-3.5" />
             </span>

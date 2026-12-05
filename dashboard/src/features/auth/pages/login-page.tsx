@@ -63,7 +63,7 @@ export default function LoginPage() {
                       onClick={() => fillDemo(account)}
                       aria-pressed={active}
                       className={cn(
-                        'bg-card flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-all',
+                        'bg-card flex items-center gap-2.5 rounded-lg border p-2.5 text-left transition-all',
                         'hover:border-foreground/20 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
                         active && 'border-primary bg-primary/5 ring-primary ring-1',
                       )}
@@ -140,7 +140,7 @@ export default function LoginPage() {
             <Button
               type="submit"
               size="lg"
-              className="h-11 w-full text-[0.9375rem]"
+              className="w-full text-[0.9375rem]"
               disabled={loginMutation.isPending}
             >
               {loginMutation.isPending && <LoaderCircle className="animate-spin" />}

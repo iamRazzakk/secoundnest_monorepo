@@ -15,3 +15,6 @@ export function StickyFooter({ children, className }: { children: ReactNode; cla
     </div>
   )
 }
+
+/** StickyFooter offset for pages inside the app shell, so it sits above the phone tab bar. */
+export const ABOVE_TAB_BAR = 'bottom-[calc(4rem+env(safe-area-inset-bottom))] pb-3'

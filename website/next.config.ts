@@ -10,6 +10,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Repair requests (M10) carry up to 5 photos, compressed to WebP in the browser first.
+    serverActions: { bodySizeLimit: '8mb' },
+  },
   turbopack: {
     rules: {
       '*.css': {

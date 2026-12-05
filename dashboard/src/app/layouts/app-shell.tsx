@@ -1,6 +1,6 @@
 import { Camera, Search, type LucideIcon } from 'lucide-react'
 import { Suspense, useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { BrandMark } from '@/components/shared/brand-mark'
 import { CommandMenu } from '@/components/shared/command-menu'
 import { RouteFallback } from '@/components/shared/route-fallback'
@@ -36,6 +36,10 @@ export function AppShell({ nav, showCheckIn = false }: AppShellProps) {
   const [commandOpen, setCommandOpen] = useState(false)
   const items = nav.flatMap((g) => g.items)
   const mobileItems = items.filter((i) => i.mobile).slice(0, 4)
+  const { pathname } = useLocation()
+  // Phone tab bar only on top-level screens. Detail and form pages get the full height and
+  // their own bottom action bar, like a pushed screen in a native app.
+  const showTabBar = mobileItems.length > 0 && items.some((i) => i.to === pathname)
 
   return (
     <div className="flex min-h-svh">
@@ -132,7 +136,7 @@ export function AppShell({ nav, showCheckIn = false }: AppShellProps) {
       </div>
 
       {/* Phone tab bar */}
-      {mobileItems.length > 0 && (
+      {showTabBar && (
         <nav className="bg-background/90 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
           <div className="grid h-16 grid-cols-5 items-center">
             {mobileItems.slice(0, 2).map((item) => (
@@ -142,7 +146,7 @@ export function AppShell({ nav, showCheckIn = false }: AppShellProps) {
               <Link
                 to={paths.checkIn}
                 aria-label="New check-in"
-                className="bg-primary text-primary-foreground shadow-primary/30 mx-auto grid size-13 -translate-y-3 place-items-center rounded-2xl shadow-lg transition-transform active:scale-95"
+                className="bg-primary text-primary-foreground shadow-primary/30 mx-auto grid size-13 -translate-y-3 place-items-center rounded-lg shadow-lg transition-transform active:scale-95"
               >
                 <Camera className="size-6" />
               </Link>

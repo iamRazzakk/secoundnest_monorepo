@@ -50,7 +50,7 @@ export function PhotosStep() {
       />
 
       {/* Current angle */}
-      <div className="bg-muted relative aspect-[4/3] overflow-hidden rounded-2xl border">
+      <div className="bg-muted relative aspect-[4/3] overflow-hidden rounded-lg border">
         {current ? (
           <PhotoThumb media={current} alt={guide.label} />
         ) : (

@@ -36,30 +36,32 @@ Run either with `npm install && npm run dev` inside its folder.
 ## Phase 1: Garage core
 
 - [x] **M5 Check-in:** phone lookup for returning customers, number plate input, 5 guided photos (compressed, stored offline), review, submit offline
-- [x] **M7 Job board (first cut):** 5 stage columns, move a job to the next stage
-- [x] **M1 Garages list (first cut):** status, storage meter
-- [ ] M4 Customers & vehicles: list, search, history
-- [ ] M3 Service catalogue & add-ons
-- [ ] M2 Settings: branding, advisor phone, Google review link, GST
+- [x] **M1 Garages (Super Admin):** list with status and storage meter, create garage with owner login, detail (profile, access, suspend, storage quota)
+- [x] **M4 Customers & vehicles:** list, search, detail with vehicles and service history, add and edit
+- [x] **M3 Service catalogue & add-ons:** grouped list, add, edit, delete, prices and durations
+- [x] **M2 Settings:** garage profile and branding, advisor phone, Google review link, GST and invoice numbering, staff, WhatsApp templates
+- [x] **M7 Job board and job detail:** stage switcher, check-in photos, parts and work media, timeline, WhatsApp log, customer link
 
-## Phase 2: Money
+## Phase 2: Money ✅
 
-- [ ] M6 Estimate builder: parts + labour, GST, send to customer
-- [ ] M9 Portal: estimate page with item-by-item approve / decline
-- [ ] M8 Invoice + Razorpay + PDF receipt (portal pays, dashboard shows status)
+- [x] M6 Estimate builder: parts and labour, GST, drafts, send to the customer, item decisions
+- [x] M9 Portal: estimate page with item-by-item approve / decline
+- [x] M8 Invoice with a CGST/SGST tax summary and print-to-PDF; portal payment (simulated Razorpay in mock mode, real checkout wired); receipt page; webhook signature check
 
-## Phase 3: Customer extras
+## Phase 3: Customer extras ✅ (UI; WhatsApp sending needs a provider)
 
-- [ ] M9 Portal: photos, add-on "Buy Now", rating + Google review
-- [ ] M10 Repair requests: customer "Ask for Quote" → garage inbox → quotation
-- [ ] M11 WhatsApp triggers (needs provider decision)
+- [x] M9 Portal: photos viewer, add-on "Buy Now", rating with Google review link
+- [x] M10 Repair requests: customer "Ask for Quote" with photos, garage inbox, quotation, customer accepts
+- [ ] M11 WhatsApp triggers: messages are logged in the UI; actual sending waits for the provider decision
 
 ## Phase 4: Release
 
-- [ ] Connect the real backend (replace mocks)
-- [ ] PWA icons (192 / 512 PNG), install prompt
+- [ ] Connect the real backend (replace mocks; endpoint paths in the website's `src/lib/portal.ts` are guesses until the API contract exists)
+- [x] PWA icons, manifest
+- [ ] Portal install from a customer's link opens the landing page; start URL per token
 - [ ] Tests: Vitest for logic, Playwright for check-in and payment
-- [ ] Accessibility pass (keyboard, screen reader, contrast)
+- [ ] Accessibility pass with a screen reader
+
 
 ---
 
@@ -69,8 +71,4 @@ From README §5: job stage names, offline conflict rules, WhatsApp provider, mag
 
 ## Conventions
 
-- Feature code lives in `dashboard/src/features/<module>/` (`api.ts`, `hooks.ts`, `components/`, `pages/`). `features/check-in` is the reference.
-- Business constants and rules (stages, vehicle types, GST, validation) live in `src/lib/domain/` of each app.
-- File names in kebab-case. Use the `@/` import alias. URL paths only from `config/routes.ts`.
-- Money in paise (integers). Format with `formatInr` only when displaying.
-- The frontend never decides `garage_id`. The backend reads it from the login token.
+The rules for structure, design, loading states and verification are in the root [CLAUDE.md](../CLAUDE.md).

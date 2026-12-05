@@ -10,9 +10,9 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Vehicle } from '@/features/customers/types'
+import { FieldError } from '@/components/shared/field-error'
 import { useCustomerLookup } from '../hooks'
 import { useCheckInStore } from '../store'
-import { FieldError } from './field-error'
 import { StepHeading } from './step-heading'
 
 /** Step 1: phone first. A returning customer is recognised and their vehicles offered. */
@@ -83,7 +83,7 @@ export function CustomerStep() {
         </div>
 
         {returning && (
-          <div className="animate-in bg-card fade-in slide-in-from-bottom-1 rounded-xl border p-4 duration-300">
+          <div className="animate-in bg-card fade-in slide-in-from-bottom-1 rounded-lg border p-4 duration-300">
             <p className="flex items-center gap-2 text-sm font-medium">
               <History className="text-primary size-4" /> Returning customer
             </p>
