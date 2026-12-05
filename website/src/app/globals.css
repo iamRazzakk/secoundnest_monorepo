@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SecondNest design tokens (kept identical in dashboard/ and website/).
+ * Neutral, low-chrome surfaces with one warm brand accent ("rust").
+ * Contrast is tuned for phones used outdoors on a workshop floor (WCAG AA on all text).
+ * The customer portal overrides --primary per garage (M2 branding).
+ */
+
+@theme inline {
+  --font-sans: var(--font-geist-sans, 'Geist Variable'), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, 'Geist Mono Variable'), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Semantic status colours (sync state, payment, approvals). */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  /* One colour per job stage (M7), in workflow order. */
+  --color-stage-1: var(--stage-1);
+  --color-stage-2: var(--stage-2);
+  --color-stage-3: var(--stage-3);
+  --color-stage-4: var(--stage-4);
+  --color-stage-5: var(--stage-5);
+
+  --color-chart-1: var(--stage-1);
+  --color-chart-2: var(--stage-2);
+  --color-chart-3: var(--stage-3);
+  --color-chart-4: var(--stage-4);
+  --color-chart-5: var(--stage-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.18 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.53 0.17 40);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.004 260);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.004 260);
+  --muted-foreground: oklch(0.47 0.012 260);
+  --accent: oklch(0.945 0.006 260);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.55 0.21 25);
+
+  --border: oklch(0.91 0.005 260);
+  --input: oklch(0.88 0.006 260);
+  --ring: oklch(0.53 0.17 40 / 60%);
+
+  --success: oklch(0.52 0.13 155);
+  --warning: oklch(0.6 0.14 70);
+  --info: oklch(0.52 0.15 250);
+
+  --stage-1: oklch(0.55 0.02 260);
+  --stage-2: oklch(0.55 0.15 250);
+  --stage-3: oklch(0.62 0.15 70);
+  --stage-4: oklch(0.55 0.17 40);
+  --stage-5: oklch(0.55 0.14 155);
+
+  --sidebar: oklch(0.97 0.003 260);
+  --sidebar-foreground: var(--foreground);
+}
+
+.dark {
+  --background: oklch(0.16 0.006 260);
+  --foreground: oklch(0.96 0.003 260);
+  --card: oklch(0.2 0.007 260);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.22 0.008 260);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.74 0.15 50);
+  --primary-foreground: oklch(0.18 0.02 40);
+  --secondary: oklch(0.25 0.008 260);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0.008 260);
+  --muted-foreground: oklch(0.72 0.01 260);
+  --accent: oklch(0.27 0.009 260);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.7 0.18 25);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.74 0.15 50 / 60%);
+
+  --success: oklch(0.74 0.14 155);
+  --warning: oklch(0.8 0.14 80);
+  --info: oklch(0.74 0.12 250);
+
+  --stage-1: oklch(0.72 0.02 260);
+  --stage-2: oklch(0.72 0.13 250);
+  --stage-3: oklch(0.8 0.14 80);
+  --stage-4: oklch(0.74 0.15 50);
+  --stage-5: oklch(0.74 0.14 155);
+
+  --sidebar: oklch(0.18 0.006 260);
+  --sidebar-foreground: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      'ss01' 1,
+      'cv11' 1;
+  }
+  /* Registration numbers, prices and IDs line up in tables. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
