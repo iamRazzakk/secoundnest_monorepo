@@ -18,14 +18,14 @@ export function PortalHeader({ portal }: { portal: PortalData }) {
         ) : (
           <span
             aria-hidden
-            className="grid size-10 shrink-0 place-items-center rounded-md bg-white/15 text-sm font-semibold"
+            className="border-primary-foreground/40 grid size-10 shrink-0 place-items-center rounded-md border text-sm font-semibold"
           >
             {initials}
           </span>
         )}
         <div className="min-w-0 flex-1">
           <p className="truncate leading-tight font-semibold">{garage.name}</p>
-          <p className="text-primary-foreground/80 truncate text-xs">
+          <p className="truncate text-xs">
             Job {job.number} · {vehicle.makeModel}
           </p>
         </div>

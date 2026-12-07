@@ -7,6 +7,8 @@ import { RouteFallback } from '@/components/shared/route-fallback'
 import { SyncIndicator } from '@/components/shared/sync-indicator'
 import { UserMenu } from '@/components/shared/user-menu'
 import { paths } from '@/config/routes'
+import { useCan } from '@/hooks/use-can'
+import type { Action } from '@/lib/domain'
 import { cn } from '@/lib/utils'
 
 export interface NavItem {
@@ -15,6 +17,8 @@ export interface NavItem {
   icon: LucideIcon
   /** Shown in the phone bottom bar (max 4). */
   mobile?: boolean
+  /** Hidden from roles without this permission. */
+  requires?: Action
 }
 
 export interface NavGroup {
@@ -34,7 +38,12 @@ interface AppShellProps {
  */
 export function AppShell({ nav, showCheckIn = false }: AppShellProps) {
   const [commandOpen, setCommandOpen] = useState(false)
-  const items = nav.flatMap((g) => g.items)
+  const allowed = useCan()
+  // Hide what this role cannot use, everywhere: sidebar, tab bar and command menu.
+  const visibleNav = nav
+    .map((g) => ({ ...g, items: g.items.filter((i) => !i.requires || allowed(i.requires)) }))
+    .filter((g) => g.items.length > 0)
+  const items = visibleNav.flatMap((g) => g.items)
   const mobileItems = items.filter((i) => i.mobile).slice(0, 4)
   const { pathname } = useLocation()
   // Phone tab bar only on top-level screens. Detail and form pages get the full height and
@@ -70,7 +79,7 @@ export function AppShell({ nav, showCheckIn = false }: AppShellProps) {
         </div>
 
         <nav className="mt-4 flex-1 space-y-5 overflow-y-auto px-3">
-          {nav.map((group, i) => (
+          {visibleNav.map((group, i) => (
             <div key={group.label ?? i}>
               {group.label && (
                 <p className="text-muted-foreground mb-1 px-2.5 text-xs font-medium">

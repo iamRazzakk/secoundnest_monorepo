@@ -129,7 +129,7 @@ export const routes: MockRoute[] = [
   {
     method: 'PATCH',
     path: 'jobs/:jobId/stage',
-    handler: async ({ params, body }) => {
+    handler: async ({ params, body, user }) => {
       const { stage } = await body<{ stage: JobStage }>()
       if (!JOB_STAGES.includes(stage)) return badRequest('Unknown stage')
       const job = ensureJobDefaults(params.jobId)
@@ -142,7 +142,7 @@ export const routes: MockRoute[] = [
         from: job.stage,
         to: stage,
         at: now,
-        by: STAFF_NAME,
+        by: user?.name ?? STAFF_NAME,
       }
       jobHistory.insert(entry)
       jobNotifications.insert({

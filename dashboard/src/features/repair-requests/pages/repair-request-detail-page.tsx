@@ -38,7 +38,7 @@ export default function RepairRequestDetailPage() {
 
   if (isPending) {
     return (
-      <div aria-busy="true" aria-label="Loading request" className="space-y-4">
+      <div role="status" aria-busy="true" aria-label="Loading request" className="space-y-4">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-4 w-72" />
         <Skeleton className="h-56" />

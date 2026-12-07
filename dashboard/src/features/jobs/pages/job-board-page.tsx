@@ -84,7 +84,13 @@ export default function JobBoardPage() {
         </p>
       )}
 
-      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
+      {/* Focusable so keyboard users can scroll the stages sideways on phones. */}
+      <div
+        role="region"
+        aria-label="Job stages"
+        tabIndex={0}
+        className="focus-visible:ring-ring/50 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 outline-none focus-visible:ring-[3px] md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0"
+      >
         {JOB_STAGES.map((stage) => {
           const items = visible.filter((j) => j.stage === stage)
           return (

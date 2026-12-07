@@ -6,7 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton'
  */
 export function RouteFallback() {
   return (
-    <div aria-busy="true" aria-label="Loading page">
+    <div role="status" aria-busy="true" aria-label="Loading page">
       <div className="mb-6 flex items-start justify-between gap-4">
         <div className="space-y-2">
           <Skeleton className="h-7 w-48" />

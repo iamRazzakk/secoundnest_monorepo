@@ -19,7 +19,7 @@ export default function InvoiceDetailPage() {
 
   if (isPending) {
     return (
-      <div aria-busy="true" aria-label="Loading invoice" className="space-y-4">
+      <div role="status" aria-busy="true" aria-label="Loading invoice" className="space-y-4">
         <Skeleton className="h-8 w-56" />
         <Skeleton className="h-4 w-72" />
         <Skeleton className="h-96" />

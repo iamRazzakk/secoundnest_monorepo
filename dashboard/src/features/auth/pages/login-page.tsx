@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Building2, Eye, EyeOff, LoaderCircle, Lock, Mail, ShieldCheck } from 'lucide-react'
+import { Building2, Eye, EyeOff, LoaderCircle, Lock, Mail, ShieldCheck, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { BrandMark } from '@/components/shared/brand-mark'
@@ -15,7 +15,7 @@ import { loginSchema, type LoginInput } from '../schemas'
 
 const YEAR = new Date().getFullYear()
 
-const demoIcons = { super_admin: ShieldCheck, garage_owner: Building2, staff: Building2 }
+const demoIcons = { super_admin: ShieldCheck, garage_owner: Building2, staff: Wrench }
 
 export default function LoginPage() {
   const loginMutation = useLogin()
@@ -52,7 +52,7 @@ export default function LoginPage() {
           {env.VITE_USE_MOCKS && (
             <div className="mb-6">
               <p className="text-muted-foreground mb-2 text-xs font-medium">Try a demo account</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 {DEMO_ACCOUNTS.map((account) => {
                   const Icon = demoIcons[account.user.role]
                   const active = email === account.email
@@ -63,20 +63,20 @@ export default function LoginPage() {
                       onClick={() => fillDemo(account)}
                       aria-pressed={active}
                       className={cn(
-                        'bg-card flex items-center gap-2.5 rounded-lg border p-2.5 text-left transition-all',
+                        'bg-card flex items-center gap-2 rounded-lg border p-2 text-left transition-all',
                         'hover:border-foreground/20 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
                         active && 'border-primary bg-primary/5 ring-primary ring-1',
                       )}
                     >
                       <span
                         className={cn(
-                          'bg-muted text-muted-foreground grid size-8 shrink-0 place-items-center rounded-lg transition-colors',
+                          'bg-muted text-muted-foreground grid size-7 shrink-0 place-items-center rounded-lg transition-colors',
                           active && 'bg-primary text-primary-foreground',
                         )}
                       >
                         <Icon className="size-4" />
                       </span>
-                      <span className="min-w-0 text-sm font-medium">{account.label}</span>
+                      <span className="min-w-0 truncate text-sm font-medium">{account.label}</span>
                     </button>
                   )
                 })}

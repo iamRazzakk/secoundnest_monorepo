@@ -19,6 +19,7 @@ export const routes: MockRoute[] = [
   {
     method: 'POST',
     path: 'services',
+    requires: 'services.manage',
     handler: async ({ body }) => {
       const input = await body<ServiceInput>()
       if (!input.name?.trim() || !Number.isInteger(input.price) || input.price < 0) {
@@ -42,6 +43,7 @@ export const routes: MockRoute[] = [
   {
     method: 'PATCH',
     path: 'services/:serviceId',
+    requires: 'services.manage',
     handler: async ({ params, body }) => {
       const patch = await body<Partial<ServiceInput>>()
       const updated = services.update(params.serviceId, {
@@ -54,6 +56,7 @@ export const routes: MockRoute[] = [
   {
     method: 'DELETE',
     path: 'services/:serviceId',
+    requires: 'services.manage',
     handler: ({ params }) =>
       services.remove(params.serviceId) ? json(null, 200) : notFound('Service not found'),
   },

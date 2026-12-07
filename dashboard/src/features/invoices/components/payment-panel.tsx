@@ -14,6 +14,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { ShareLinkCard } from '@/components/shared/share-link-card'
+import { useCan } from '@/hooks/use-can'
 import { formatDateTime } from '@/lib/format'
 import { timeAgo } from '@/lib/format'
 import { useMarkPaidCash, useSendPaymentLink } from '../hooks'
@@ -30,6 +31,8 @@ const methodIcon = { upi: Smartphone, card: CreditCard, cash: Banknote } satisfi
 export function PaymentPanel({ invoice }: { invoice: Invoice }) {
   const balance = balanceDue(invoice)
   const sendLink = useSendPaymentLink(invoice.id)
+  // Recording cash is the owner's call; staff send the payment link instead.
+  const canMarkPaid = useCan()('invoices.markPaid')
 
   return (
     <div className="space-y-4">
@@ -93,7 +96,7 @@ export function PaymentPanel({ invoice }: { invoice: Invoice }) {
           </p>
         )}
 
-        {balance > 0 && <MarkPaidCashDialog invoice={invoice} balance={balance} />}
+        {balance > 0 && canMarkPaid && <MarkPaidCashDialog invoice={invoice} balance={balance} />}
       </section>
 
       {balance > 0 && (

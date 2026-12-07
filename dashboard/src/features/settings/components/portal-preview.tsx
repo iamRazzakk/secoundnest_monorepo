@@ -34,7 +34,8 @@ export function PortalPreview({ name, logoUrl, brandColor }: PortalPreviewProps)
           ) : (
             <span
               className="grid size-8 place-items-center rounded-md text-xs font-semibold"
-              style={{ backgroundColor: `${fg}26` }}
+              // A ring, not a tint: a lighter chip would drop the initials below 4.5:1.
+              style={{ boxShadow: `inset 0 0 0 1px ${fg}66` }}
             >
               {initials}
             </span>

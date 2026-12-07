@@ -5,6 +5,7 @@ import { FocusLayout } from './layouts/focus-layout'
 import { GarageLayout } from './layouts/garage-layout'
 import { HomeRedirect } from './routes/home-redirect'
 import { RequireAuth } from './routes/require-auth'
+import { RequirePermission } from './routes/require-permission'
 
 /** Code-split each page: the route module loads only when it is first visited. */
 const page =
@@ -90,7 +91,15 @@ export const router = createBrowserRouter([
             lazy: page(() => import('@/features/repair-requests/pages/repair-request-detail-page')),
           },
           { path: g.services, lazy: page(() => import('@/features/services/pages/services-page')) },
-          { path: g.settings, lazy: page(() => import('@/features/settings/pages/settings-page')) },
+          {
+            element: <RequirePermission action="settings.manage" what="Settings" />,
+            children: [
+              {
+                path: g.settings,
+                lazy: page(() => import('@/features/settings/pages/settings-page')),
+              },
+            ],
+          },
         ],
       },
     ],

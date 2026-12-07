@@ -12,5 +12,10 @@ export const isHexColor = (value: string) => /^#[0-9a-fA-F]{6}$/.test(value)
 /** True when white text on this colour falls below 3:1 (WCAG large text / UI). */
 export const isLightColor = (hex: string) => isHexColor(hex) && 1.05 / (luminance(hex) + 0.05) < 3
 
-/** Text colour to put on the brand colour: white when it reads well, near-black otherwise. */
-export const foregroundFor = (hex: string) => (isLightColor(hex) ? '#18181b' : '#ffffff')
+const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+
+/** Text colour to put on the brand colour: white or near-black, whichever has more contrast. */
+export const foregroundFor = (hex: string) =>
+  contrast(luminance(hex), 1) >= contrast(luminance(hex), luminance('#18181b'))
+    ? '#ffffff'
+    : '#18181b'

@@ -1,4 +1,6 @@
-import { json, matchPath } from './router'
+import { can } from '@/lib/domain'
+import { userForToken } from './accounts'
+import { forbidden, json, matchPath } from './router'
 import { allRoutes } from './routes'
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -13,10 +15,14 @@ export async function handleMockRequest(request: Request, base: string): Promise
     if (route.method !== request.method) continue
     const params = matchPath(route.path, path)
     if (!params) continue
+    const token = request.headers.get('Authorization')?.replace(/^Bearer /, '')
+    const user = userForToken(token) ?? null
+    if (route.requires && !can(user?.role, route.requires)) return forbidden()
     const result = await route.handler({
       params,
       query: url.searchParams,
       request,
+      user,
       body: async <T>() => {
         const type = request.headers.get('content-type') ?? ''
         return (
