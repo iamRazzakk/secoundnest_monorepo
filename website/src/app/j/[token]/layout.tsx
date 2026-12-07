@@ -1,15 +1,47 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Suspense, type ReactNode } from 'react'
 import { OfflineBanner } from '@/components/portal/offline-banner'
 import { PortalHeader } from '@/components/portal/portal-header'
 import { PortalNav } from '@/components/portal/portal-nav'
 import { Skeleton } from '@/components/ui/skeleton'
+import { brandPalette, safeBrandColor } from '@/lib/domain/brand'
 import { getPortal } from '@/lib/portal'
 import { PortalProviders } from './providers'
 
-export const metadata: Metadata = {
-  title: { default: 'Your vehicle', template: '%s · Your vehicle' },
-  robots: { index: false, follow: false },
+/*
+ * The browser chrome follows the garage's brand colour, which needs the token. Viewport
+ * cannot stream, so this layout is allowed to block (the portal reads are per-request anyway).
+ */
+export const instant = false
+
+export async function generateMetadata({ params }: LayoutProps<'/j/[token]'>): Promise<Metadata> {
+  const { token } = await params
+  return {
+    title: { default: 'Your vehicle', template: '%s · Your vehicle' },
+    robots: { index: false, follow: false },
+    // Installing from a magic link opens this customer's portal, not the landing page.
+    manifest: `/j/${encodeURIComponent(token)}/manifest.webmanifest`,
+  }
+}
+
+export async function generateViewport({ params }: LayoutProps<'/j/[token]'>): Promise<Viewport> {
+  const { token } = await params
+  try {
+    const color = safeBrandColor((await getPortal(token)).garage.brandColor)
+    if (color) {
+      // Match the header, which uses the theme-adjusted brand colour.
+      const { light, dark } = brandPalette(color)
+      return {
+        themeColor: [
+          { media: '(prefers-color-scheme: light)', color: light.primary },
+          { media: '(prefers-color-scheme: dark)', color: dark.primary },
+        ],
+      }
+    }
+  } catch {
+    // Unknown or expired token: the layout below renders the 404; keep the site colours.
+  }
+  return {}
 }
 
 /** M9: magic-link customer portal. No login; the token in the URL is the credential. */
@@ -35,12 +67,13 @@ async function PortalShell({
 
   // Garage branding (M2): override the theme's primary colour for this garage. Set on :root
   // (not just a wrapper) so dialogs and sheets, which portal to <body>, carry the brand too.
-  // The colour is validated as hex so a bad value can never inject CSS.
-  const color = /^#[0-9a-fA-F]{3,8}$/.test(portal.garage.brandColor)
-    ? portal.garage.brandColor
-    : null
-  const brandCss = color
-    ? `html:root{--primary:${color};--primary-foreground:#fff;--ring:color-mix(in oklab,${color} 60%,transparent)}`
+  // The colour is validated as hex so a bad value can never inject CSS, and adjusted per
+  // theme so brand text and buttons keep WCAG AA contrast in light and dark mode.
+  const color = safeBrandColor(portal.garage.brandColor)
+  const brand = color ? brandPalette(color) : null
+  const brandCss = brand
+    ? `html:root{--primary:${brand.light.primary};--primary-foreground:${brand.light.foreground};--ring:color-mix(in oklab,${brand.light.primary} 60%,transparent)}` +
+      `html.dark:root{--primary:${brand.dark.primary};--primary-foreground:${brand.dark.foreground};--ring:color-mix(in oklab,${brand.dark.primary} 60%,transparent)}`
     : ''
 
   return (

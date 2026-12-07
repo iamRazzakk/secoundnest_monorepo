@@ -21,7 +21,12 @@ const nav: NavGroup[] = [
     label: 'Garage',
     items: [
       { to: paths.garage.services, label: 'Services', icon: Wrench },
-      { to: paths.garage.settings, label: 'Settings', icon: Settings },
+      {
+        to: paths.garage.settings,
+        label: 'Settings',
+        icon: Settings,
+        requires: 'settings.manage',
+      },
     ],
   },
 ]

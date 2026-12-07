@@ -54,7 +54,7 @@ export function ErrorState({
 
 export function ListSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="divide-y" aria-busy="true" aria-label="Loading">
+    <div role="status" className="divide-y" aria-busy="true" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="px-4 py-3">
           <Skeleton className="h-10" />

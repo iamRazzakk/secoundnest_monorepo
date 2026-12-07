@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { PageHeader } from '@/components/shared/page-header'
 import { Button } from '@/components/ui/button'
+import { useCan } from '@/hooks/use-can'
 import { Skeleton } from '@/components/ui/skeleton'
 import { DeleteServiceDialog } from '../components/delete-service-dialog'
 import { ServiceGroup } from '../components/service-group'
@@ -12,6 +13,7 @@ import type { Service } from '../types'
 /** M3: service catalogue and add-on pricing. */
 export default function ServicesPage() {
   const { data: services = [], isPending, isError, refetch } = useServices()
+  const canManage = useCan()('services.manage')
   const [sheet, setSheet] = useState<ServiceSheetState>(null)
   const [deleting, setDeleting] = useState<Service | null>(null)
 
@@ -24,9 +26,11 @@ export default function ServicesPage() {
         title="Services"
         description="Your catalogue and prices. Customers only see what's switched on."
         actions={
-          <Button onClick={() => setSheet({ mode: 'create', category: 'service' })}>
-            <Plus /> Add service
-          </Button>
+          canManage && (
+            <Button onClick={() => setSheet({ mode: 'create', category: 'service' })}>
+              <Plus /> Add service
+            </Button>
+          )
         }
       />
 
@@ -61,6 +65,7 @@ export default function ServicesPage() {
             onAdd={() => setSheet({ mode: 'create', category: 'service' })}
             onEdit={(service) => setSheet({ mode: 'edit', service })}
             onDelete={setDeleting}
+            canManage={canManage}
           />
           <ServiceGroup
             id="addons"
@@ -72,6 +77,7 @@ export default function ServicesPage() {
             onAdd={() => setSheet({ mode: 'create', category: 'addon' })}
             onEdit={(service) => setSheet({ mode: 'edit', service })}
             onDelete={setDeleting}
+            canManage={canManage}
           />
         </div>
       )}

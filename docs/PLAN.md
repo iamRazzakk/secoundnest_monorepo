@@ -39,6 +39,7 @@ Run either with `npm install && npm run dev` inside its folder.
 - [x] **M1 Garages (Super Admin):** list with status and storage meter, create garage with owner login, detail (profile, access, suspend, storage quota)
 - [x] **M4 Customers & vehicles:** list, search, detail with vehicles and service history, add and edit
 - [x] **M3 Service catalogue & add-ons:** grouped list, add, edit, delete, prices and durations
+- [x] **Roles:** owner and staff permissions (staff: no Settings, service edits or cash mark-paid)
 - [x] **M2 Settings:** garage profile and branding, advisor phone, Google review link, GST and invoice numbering, staff, WhatsApp templates
 - [x] **M7 Job board and job detail:** stage switcher, check-in photos, parts and work media, timeline, WhatsApp log, customer link
 
@@ -58,9 +59,9 @@ Run either with `npm install && npm run dev` inside its folder.
 
 - [ ] Connect the real backend (replace mocks; endpoint paths in the website's `src/lib/portal.ts` are guesses until the API contract exists)
 - [x] PWA icons, manifest
-- [ ] Portal install from a customer's link opens the landing page; start URL per token
-- [ ] Tests: Vitest for logic, Playwright for check-in and payment
-- [ ] Accessibility pass with a screen reader
+- [x] Portal install per customer link (token manifest, garage name and colour)
+- [x] Tests: Vitest (dashboard 56, website 44), Playwright (dashboard 11, website 17)
+- [x] Automated accessibility (axe, zero serious/critical); manual screen-reader pass still recommended
 
 
 ---

@@ -14,7 +14,7 @@ function Header({ title }: { title: string }) {
   return (
     <div className="px-3 pt-6 pb-2.5 text-white" style={{ background: RUST }}>
       <p className="text-[11px] font-semibold">Speedline Motors</p>
-      <p className="text-[8px] opacity-80">{title}</p>
+      <p className="text-[8px] opacity-90">{title}</p>
     </div>
   )
 }
@@ -32,7 +32,7 @@ export function EstimatePhone({ className }: { className?: string }) {
           <div key={it.name} className="rounded-lg border border-zinc-200 p-2">
             <div className="flex justify-between text-[9px]">
               <span
-                className={it.state === 'declined' ? 'text-zinc-400 line-through' : 'font-medium'}
+                className={it.state === 'declined' ? 'text-zinc-500 line-through' : 'font-medium'}
               >
                 {it.name}
               </span>

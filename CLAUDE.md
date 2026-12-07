@@ -89,12 +89,15 @@ The client judges the product on polish. It has to look like a carefully designe
 
 Do not report a change as done until you have checked it.
 
-- **dashboard:** `npx prettier --write src && npx tsc -b --noEmit && npm run lint && npm run build`. oxlint runs React Compiler rules: no `setState` inside effects, no impure calls during render, `useWatch` instead of `watch`.
-- **website:** `npx prettier --write src && npx tsc --noEmit && npm run lint && npm run build`.
+- **dashboard:** `npx prettier --write src e2e && npx tsc -b --noEmit && npm run lint && npm run test && npm run test:e2e && npm run build`. oxlint runs React Compiler rules: no `setState` inside effects, no impure calls during render, `useWatch` instead of `watch`.
+- **website:** `npx prettier --write src e2e && npx tsc --noEmit && npm run lint && npm run test && npm run test:e2e && npm run build`.
+- **Tests:** Vitest unit tests sit next to the code (`*.test.ts`); Playwright specs (including axe accessibility scans, zero serious/critical allowed) live in each app's `e2e/`. New logic gets a unit test; a new screen gets added to the a11y spec.
+- **Permissions:** check `can(role, action)` from `dashboard/src/lib/domain/permissions.ts` (`useCan()` in components); hide what a role cannot do and enforce it in the mock route with `requires`.
 - **UI changes:** open the screen in a real browser (Playwright) at 390 and 1440 px, take screenshots and look at them before saying it is finished.
 - **Demo logins (mocks on):**
   - `admin@secondnest.dev` / `demo1234`
   - `owner@speedline.dev` / `demo1234`
+  - `staff@speedline.dev` / `demo1234` (no Settings, no service edits, no cash mark-paid)
 - **Portal tokens:** `/j/demo`, `/j/demo-ready`, `/j/demo-paid`.
 
 ## Git

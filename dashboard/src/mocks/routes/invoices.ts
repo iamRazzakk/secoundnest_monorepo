@@ -93,6 +93,7 @@ export const routes: MockRoute[] = [
     // Offline payment collected at the counter.
     method: 'POST',
     path: 'invoices/:invoiceId/mark-paid-cash',
+    requires: 'invoices.markPaid',
     handler: ({ params }) => {
       const invoice = invoices.get(params.invoiceId)
       if (!invoice) return notFound('Invoice not found')

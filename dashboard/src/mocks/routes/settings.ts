@@ -30,6 +30,7 @@ export const routes: MockRoute[] = [
   {
     method: 'PUT',
     path: 'settings/garage',
+    requires: 'settings.manage',
     handler: async ({ body }) => {
       const input = await body<GarageProfile>()
       if (!input.name?.trim()) return badRequest('Garage name is required')
@@ -44,6 +45,7 @@ export const routes: MockRoute[] = [
   {
     method: 'PUT',
     path: 'settings/billing',
+    requires: 'settings.manage',
     handler: async ({ body }) => {
       const input = await body<BillingSettings>()
       if (input.gstin && !GSTIN.test(input.gstin)) return badRequest('GSTIN is not valid')
@@ -58,6 +60,7 @@ export const routes: MockRoute[] = [
   {
     method: 'PUT',
     path: 'settings/notifications',
+    requires: 'settings.manage',
     handler: async ({ body }) => {
       const input = await body<Pick<NotificationSettings, 'triggers'>>()
       // The provider status is owned by the server; only the triggers are editable.
@@ -68,6 +71,7 @@ export const routes: MockRoute[] = [
   {
     method: 'POST',
     path: 'settings/staff',
+    requires: 'settings.manage',
     handler: async ({ body }) => {
       const input = await body<StaffInvite>()
       if (staff.all().some((s) => s.phone === input.phone && s.status !== 'deactivated')) {
@@ -86,6 +90,7 @@ export const routes: MockRoute[] = [
   {
     method: 'PATCH',
     path: 'settings/staff/:staffId',
+    requires: 'settings.manage',
     handler: async ({ params, body }) => {
       const patch = await body<Partial<Pick<StaffMember, 'role' | 'status' | 'name'>>>()
       return staff.update(params.staffId, patch) ?? notFound('Staff member not found')

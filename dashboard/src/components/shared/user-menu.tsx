@@ -49,7 +49,17 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
           </>
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" side="top" className="w-56">
+      <DropdownMenuContent align="end" side="top" className="w-60">
+        <div className="px-2 py-1.5">
+          <p className="truncate text-sm font-medium">{user.name}</p>
+          <p className="text-muted-foreground text-xs">{roleLabel[user.role]}</p>
+          {user.role === 'staff' && (
+            <p className="text-muted-foreground mt-1.5 text-xs text-pretty">
+              Settings, service prices and cash payments are managed by the owner.
+            </p>
+          )}
+        </div>
+        <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">
           Appearance
         </DropdownMenuLabel>

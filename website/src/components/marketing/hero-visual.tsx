@@ -110,12 +110,12 @@ export function HeroVisual() {
       >
         <div className="px-3 pt-6 pb-2.5 text-white" style={{ background: RUST }}>
           <div className="flex items-center gap-2">
-            <span className="grid size-6 place-items-center rounded bg-white/20 text-[9px] font-semibold">
+            <span className="grid size-6 place-items-center rounded border border-white/50 text-[9px] font-semibold">
               SM
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[11px] leading-tight font-semibold">Speedline Motors</p>
-              <p className="truncate text-[8px] opacity-80">Job SN-2412 · Honda City</p>
+              <p className="truncate text-[8px] opacity-90">Job SN-2412 · Honda City</p>
             </div>
           </div>
         </div>
@@ -158,7 +158,7 @@ export function HeroVisual() {
                 >
                   {i < 3 ? <Check className="size-2" /> : i + 1}
                 </span>
-                <span className={i === 3 ? 'font-semibold' : i > 3 ? 'text-zinc-400' : ''}>
+                <span className={i === 3 ? 'font-semibold' : i > 3 ? 'text-zinc-500' : ''}>
                   {s}
                 </span>
               </li>

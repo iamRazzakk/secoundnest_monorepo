@@ -1,4 +1,4 @@
-import { MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Eye, EyeOff, MoreHorizontal, Pencil, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -24,6 +24,8 @@ interface ServiceGroupProps {
   onAdd: () => void
   onEdit: (service: Service) => void
   onDelete: (service: Service) => void
+  /** Owner only: add, edit, show/hide and delete. Staff see a read-only list. */
+  canManage: boolean
 }
 
 export function ServiceGroup({
@@ -36,6 +38,7 @@ export function ServiceGroup({
   onAdd,
   onEdit,
   onDelete,
+  canManage,
 }: ServiceGroupProps) {
   const update = useUpdateService()
   const visible = services.filter((s) => s.active).length
@@ -64,30 +67,39 @@ export function ServiceGroup({
           </h2>
           <p className="text-muted-foreground mt-0.5 text-sm">{description}</p>
         </div>
-        <Button variant="outline" size="sm" className="shrink-0" onClick={onAdd}>
-          <Plus /> <span className="sr-only sm:not-sr-only">{addLabel}</span>
-        </Button>
+        {canManage && (
+          <Button variant="outline" size="sm" className="shrink-0" onClick={onAdd}>
+            <Plus /> <span className="sr-only sm:not-sr-only">{addLabel}</span>
+          </Button>
+        )}
       </div>
 
       {services.length === 0 ? (
         <div className="px-4 py-6">
           <p className="text-muted-foreground text-sm">{emptyText}</p>
-          <Button variant="outline" className="mt-3" onClick={onAdd}>
-            <Plus /> {addLabel}
-          </Button>
+          {canManage && (
+            <Button variant="outline" className="mt-3" onClick={onAdd}>
+              <Plus /> {addLabel}
+            </Button>
+          )}
         </div>
       ) : (
         <ul className="divide-y">
           {services.map((s) => (
             <li key={s.id} className="flex items-start gap-3 px-4 py-3 sm:items-center">
-              <div className={cn('min-w-0 flex-1', !s.active && 'opacity-60')}>
-                <button
-                  type="button"
-                  onClick={() => onEdit(s)}
-                  className="focus-visible:ring-ring rounded-sm text-left font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  {s.name}
-                </button>
+              {/* Dimmed with the muted text colour, not opacity, so hidden rows keep 4.5:1 contrast. */}
+              <div className={cn('min-w-0 flex-1', !s.active && 'text-muted-foreground')}>
+                {canManage ? (
+                  <button
+                    type="button"
+                    onClick={() => onEdit(s)}
+                    className="focus-visible:ring-ring rounded-sm text-left font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    {s.name}
+                  </button>
+                ) : (
+                  <p className="font-medium">{s.name}</p>
+                )}
                 {s.description && (
                   <p className="text-muted-foreground mt-0.5 line-clamp-2 text-sm">
                     {s.description}
@@ -111,33 +123,44 @@ export function ServiceGroup({
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-                <Switch
-                  checked={s.active}
-                  onCheckedChange={(active) => toggle(s, active)}
-                  aria-label={`Visible to customers: ${s.name}`}
-                  className="relative mx-2 after:absolute after:-inset-3"
-                />
-                <DropdownMenu modal={false}>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon-lg"
-                      aria-label={`More actions for ${s.name}`}
-                    >
-                      <MoreHorizontal />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem onSelect={() => onEdit(s)}>
-                      <Pencil /> Edit
-                    </DropdownMenuItem>
-                    <DropdownMenuItem variant="destructive" onSelect={() => onDelete(s)}>
-                      <Trash2 /> Delete
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
+              {canManage ? (
+                <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                  <Switch
+                    checked={s.active}
+                    onCheckedChange={(active) => toggle(s, active)}
+                    aria-label={`Visible to customers: ${s.name}`}
+                    className="relative mx-2 after:absolute after:-inset-3"
+                  />
+                  <DropdownMenu modal={false}>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-lg"
+                        aria-label={`More actions for ${s.name}`}
+                      >
+                        <MoreHorizontal />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onSelect={() => onEdit(s)}>
+                        <Pencil /> Edit
+                      </DropdownMenuItem>
+                      <DropdownMenuItem variant="destructive" onSelect={() => onDelete(s)}>
+                        <Trash2 /> Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              ) : (
+                <span className="text-muted-foreground flex shrink-0 items-center gap-1.5 text-xs">
+                  {s.active ? (
+                    <Eye className="size-3.5" aria-hidden />
+                  ) : (
+                    <EyeOff className="size-3.5" aria-hidden />
+                  )}
+                  {s.active ? 'Visible' : 'Hidden'}
+                </span>
+              )}
             </li>
           ))}
         </ul>
